@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成AI比較スライド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Mゴシック, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90vw;
+            max-width: 1000px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #333;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .ai-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .ai-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .ai-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .ai-company {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            font-size: 1em;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f5f7fa;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #5568d3;
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .slide-indicator {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.3em;
+            margin-top: 10px;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- スライド1: タイトル -->
+        <div class="slide active">
+            <h1>🤖 生成AI徹底比較</h1>
+            <p class="subtitle">Gemini vs Copilot vs ChatGPT</p>
+            <div class="ai-grid">
+                <div class="ai-card">
+                    <div class="ai-icon">🔷</div>
+                    <div class="ai-name">Gemini</div>
+                    <div class="ai-company">Google</div>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon">🪟</div>
+                    <div class="ai-name">Copilot</div>
+                    <div class="ai-company">Microsoft</div>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon">💬</div>
+                    <div class="ai-name">ChatGPT</div>
+                    <div class="ai-company">OpenAI</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド2: 基本特徴 -->
+        <div class="slide">
+            <h2>📊 基本特徴の比較</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>Gemini</th>
+                        <th>Copilot</th>
+                        <th>ChatGPT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>開発元</strong></td>
+                        <td>Google</td>
+                        <td>Microsoft</td>
+                        <td>OpenAI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>基盤モデル</strong></td>
+                        <td>Gemini 2.0</td>
+                        <td>GPT-4</td>
+                        <td>GPT-4o / o1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>特徴</strong></td>
+                        <td>マルチモーダルAI<br>Google連携</td>
+                        <td>Office製品連携<br>業務効率化</td>
+                        <td>高精度な対話<br>多機能</td>
+                    </tr>
+                    <tr>
+                        <td><strong>無料版</strong></td>
+                        <td>⭕ あり</td>
+                        <td>⭕ あり</td>
+                        <td>⭕ あり</td>
+                    </tr>
+                    <tr>
+                        <td><strong>有料版</strong></td>
+                        <td>月額2,900円</td>
+                        <td>月額3,200円〜</td>
+                        <td>月額20ドル</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- スライド3: 強みと特徴 -->
+        <div class="slide">
+            <h2>✨ それぞれの強みと特徴</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-title">🔷 Gemini の強み</div>
+                    <div class="feature-desc">
+                        <strong>Google連携:</strong> Gmail、Googleドキュメント、YouTubeなど連携<br>
+                        <strong>マルチモーダル:</strong> テキスト・画像・音声・動画を総合処理<br>
+                        <strong>最新情報:</strong> Google検索の情報をリアルタイムで活用
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">🪟 Copilot の強み</div>
+                    <div class="feature-desc">
+                        <strong>Office連携:</strong> Word、Excel、PowerPointで直接利用可能<br>
+                        <strong>ビジネス向け:</strong> 議事録作成、データ分析、資料作成を自動化<br>
+                        <strong>Windows統合:</strong> OS標準機能として利用できる
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">💬 ChatGPT の強み</div>
+                    <div class="feature-desc">
+                        <strong>高精度対話:</strong> 最も自然で人間らしい会話が可能<br>
+                        <strong>多機能:</strong> コード生成、画像作成、データ分析など幅広い機能<br>
+                        <strong>カスタマイズ:</strong> GPTsで独自AIアシスタントを作成可能
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド4: 使い分けのポイント -->
+        <div class="slide">
+            <h2>🎯 どれを選ぶ?使い分けのポイント</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-title">🔷 Gemini がおすすめの人</div>
+                    <div class="feature-desc">
+                        ✅ Googleサービス(Gmail、ドキュメント等)を頻繁に使う<br>
+                        ✅ 最新のWeb情報を素早く調べたい<br>
+                        ✅ YouTube動画の要約など、Google連携機能を活用したい<br>
+                        ✅ 無料で高機能なAIを使いたい
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">🪟 Copilot がおすすめの人</div>
+                    <div class="feature-desc">
+                        ✅ Microsoft 365(Word、Excel等)を仕事で使っている<br>
+                        ✅ ビジネス文書作成やデータ分析を効率化したい<br>
+                        ✅ 社内の機密情報を扱う必要がある<br>
+                        ✅ Windowsパソコンをメインで使用している
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">💬 ChatGPT がおすすめの人</div>
+                    <div class="feature-desc">
+                        ✅ 最高品質の対話AIを使いたい<br>
+                        ✅ プログラミングや技術的な質問が多い<br>
+                        ✅ 画像生成(DALL-E)も活用したい<br>
+                        ✅ カスタムAI(GPTs)を作成して業務に活用したい
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ナビゲーション -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ 前へ</button>
+            <span class="slide-indicator"><span id="currentSlide">1</span> / 4</span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">次へ ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // ボタンの有効/無効を設定
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        // キーボード操作に対応
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // 初期表示
+        showSlide(0);
+    </script>
+</body>
+</html>
